@@ -1,6 +1,6 @@
 # Copyright 2020, Brigham Young University-Idaho. All rights reserved.
 
-from chemistry import make_periodic_table, compute_molar_mass
+from chemistry import make_periodic_table, compute_molar_mass, compute_protons_in_formula
 from formula import parse_formula, FormulaError
 from pytest import approx
 import pytest
@@ -230,6 +230,15 @@ def test_compute_molar_mass():
             == approx(78.11184)
     assert compute_molar_mass([["C",13],["H",16],["N",2],["O",2]],
             periodic_table_dict) == approx(232.27834)
+
+def test_compute_protons_in_formula():
+    periodic_table_dict = make_periodic_table()
+    assert compute_protons_in_formula(parse_formula("H2O", periodic_table_dict), periodic_table_dict) == 10
+    assert compute_protons_in_formula(parse_formula("H", periodic_table_dict), periodic_table_dict) == 1
+    assert compute_protons_in_formula(parse_formula("C6H12O6", periodic_table_dict), periodic_table_dict) == 96
+    assert compute_protons_in_formula(parse_formula("H2O2", periodic_table_dict), periodic_table_dict) == 18
+    assert compute_protons_in_formula(parse_formula("C57H110O6", periodic_table_dict), periodic_table_dict) == 500
+    assert compute_protons_in_formula(parse_formula("C4H11N3O3", periodic_table_dict), periodic_table_dict) == 80
 
 
 # Call the main function that is part of pytest so that the

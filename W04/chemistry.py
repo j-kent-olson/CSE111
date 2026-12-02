@@ -1,3 +1,5 @@
+# I added a function that calculates the amount of protons in the chemical function.
+
 from formula import parse_formula
 
 def main():
@@ -8,6 +10,9 @@ def main():
     molar_mass = compute_molar_mass(chemical_formula_separated, periodic_table_dict)
     print(f"{molar_mass} grams/mole")
     print(f"{sample_size / molar_mass:.5f} moles")
+
+    protons_in_formula = compute_protons_in_formula(chemical_formula_separated, periodic_table_dict)
+    print(f"{protons_in_formula} protons in chemical formula")
 
 
 def make_periodic_table():
@@ -114,8 +119,16 @@ def compute_molar_mass(symbol_quantity_list, periodic_table_dict):
     for symbol in symbol_quantity_list:
         element = periodic_table_dict[symbol[0]]
         weight = element[1]
-        molar_mass = molar_mass + (weight * symbol[1])
+        molar_mass += (weight * symbol[1])
     return molar_mass
+
+def compute_protons_in_formula(symbol_quantity_list, periodic_table_dict):
+    protons = 0
+    for symbol in symbol_quantity_list:
+        element = periodic_table_dict[symbol[0]]
+        proton_in_element = element[2]
+        protons += (proton_in_element * symbol[1])
+    return protons
 
 if __name__ == "__main__":
   main()
