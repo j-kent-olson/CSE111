@@ -1,6 +1,10 @@
+from pathlib import Path
+
+file_path = Path(__file__).parent / "provinces.txt"
+
 provinces_list = []
 
-with open(r"W05\provinces.txt", "rt") as txt_file:
+with open(file_path, "rt") as txt_file:
     for line in txt_file:
         clean_line = line.strip()
         if clean_line == "AB":
