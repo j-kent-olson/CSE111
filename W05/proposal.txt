@@ -1,0 +1,59 @@
+CSE 111 Proposal for a Student Chosen Program
+
+    (This is a proposal. All proposals are written with our best
+    knowledge at the beginning of a project. As we progress from the
+    beginning to the end of a project, we gain more knowledge, and we
+    change some of our proposed ideas. This is part of completing any
+    project and is fine.  However, we still must write a proposal so
+    that our teachers or supervisors know what we intend to do. Please
+    answer each of the following questions to the best of your
+    knowledge.)
+
+1. What is the title of your program?
+Workout Builder and Tracker
+
+2. What real-world problem will your program address or help to solve?
+It will help new gym goers create a workout program. It will also help
+people track there workouts so they can see their progress. It will also
+help people know what weights they should use on their exercises.
+
+3. What will you learn from developing this program?
+I will learn how to make a function that tracks progress and predicts
+what what weight should be used next based off of the past workouts.
+
+4. What Python modules will your program use?
+
+    (Some examples are: csv, datetime, functools, matplotlib, math,
+    pandas, pytest, random, requests, and tkinter.)
+csv, pytest, datetime, MySQL Python connector
+
+5. List the names of functions you will need?
+
+    (Remember that the most reusable functions don't get user input and
+    don't print results but instead have parameters and return a result.
+    Functions that get user input and print results are important and do
+    useful work but are not easily reusable.)
+
+    (Remember also that it's hard to test functions that get user input
+    and print results. It's easy to test functions that don't get user
+    input and don't print results but instead have parameters and return
+    a result. Therefore, you should write most of your program functions
+    to have parameters and return a result.)
+
+main() - To get user input and to run other functions
+retrieve_workout_history() - to retrieve the users workout history
+build_workout() - to build a workout routine
+track_workout() - to track a finished workout
+edit_workout_history() - to edit the workout history
+calculate_weight() - to calculate the weight for the exercise
+view_workout() - to view the workout routine
+
+6. List the names of the test functions you will write.
+test_retrieve_workout_history()
+test_build_workout()
+test_track_workout()
+test_edit_workout_history()
+test_calculate_weight()
+test_view_workout()
+
+

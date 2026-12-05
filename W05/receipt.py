@@ -7,7 +7,6 @@ PRODUCTS_FILE_PATH = Path(__file__).parent / "products.csv"
 def main():
     products_dict = read_dictionary(PRODUCTS_FILE_PATH)
     request = read_list(REQUEST_FILE_PATH)
-    print(products_dict)
     print()
     print("Requested Items")
     for item in request:
