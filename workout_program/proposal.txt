@@ -57,3 +57,11 @@ test_calculate_weight()
 test_view_workout()
 
 
+USERS_FILE_PATH = Path(__file__).parent / "users.csv"
+ROUTINES_FILE_PATH = Path(__file__).parent / "routines.csv"
+WORKOUTS_FILE_PATH = Path(__file__).parent / "workouts.csv"
+EXERCISE_HISTORY_FILE_PATH = Path(__file__).parent / "exercise_history.csv"
+EXERCISES_FILE_PATH = Path(__file__).parent / "exercises.csv"
+EXERCISES_IN_WORKOUT_FILE_PATH = Path(__file__).parent / "exercises_in_workout.csv"
+MUSCLES_IN_EXERCISES_FILE_PATH = Path(__file__).parent / "muscles_in_exercises.csv"
+MUSCLES_FILE_PATH = Path(__file__).parent / "muscles.csv"
