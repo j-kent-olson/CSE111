@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS `workout`.`users` (
   `users_id` INT NOT NULL AUTO_INCREMENT,
   `sex` ENUM('Male', 'Female') NOT NULL,
   `username` VARCHAR(25) NOT NULL,
-  PRIMARY KEY (`users_id`),
+  PRIMARY KEY (`users_id`, `username`),
   UNIQUE INDEX `users_id_UNIQUE` (`users_id` ASC) VISIBLE,
   UNIQUE INDEX `username_UNIQUE` (`username` ASC) VISIBLE)
 ENGINE = InnoDB;
@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS `workout`.`routines` (
   PRIMARY KEY (`routines_id`),
   UNIQUE INDEX `routines_id_UNIQUE` (`routines_id` ASC) VISIBLE,
   INDEX `fk_routines_users1_idx` (`users_id` ASC) VISIBLE,
+  UNIQUE INDEX `routine_name_UNIQUE` (`name` ASC) VISIBLE,
   CONSTRAINT `fk_routines_users1`
     FOREIGN KEY (`users_id`)
     REFERENCES `workout`.`users` (`users_id`)
@@ -77,7 +78,7 @@ DROP TABLE IF EXISTS `workout`.`exercises` ;
 
 CREATE TABLE IF NOT EXISTS `workout`.`exercises` (
   `exercises_id` INT NOT NULL AUTO_INCREMENT,
-  `name` VARCHAR(45) NOT NULL,
+  `name` VARCHAR(25) NOT NULL,
   PRIMARY KEY (`exercises_id`),
   UNIQUE INDEX `exercises_id_UNIQUE` (`exercises_id` ASC) VISIBLE,
   UNIQUE INDEX `name_UNIQUE` (`name` ASC) VISIBLE)
@@ -95,7 +96,8 @@ CREATE TABLE IF NOT EXISTS `workout`.`exercises_in_workout` (
   `sets` INT NOT NULL,
   `reps_lower` INT NOT NULL,
   `reps_upper` INT NOT NULL,
-  `rir` VARCHAR(45) NOT NULL,
+  `rir` INT NOT NULL,
+  `order` INT NOT NULL,
   PRIMARY KEY (`workouts_id`, `exercises_id`),
   INDEX `fk_workouts_has_exercises_exercises1_idx` (`exercises_id` ASC) VISIBLE,
   INDEX `fk_workouts_has_exercises_workouts1_idx` (`workouts_id` ASC) VISIBLE,
@@ -125,7 +127,7 @@ CREATE TABLE IF NOT EXISTS `workout`.`exercises_history` (
   `set` INT NOT NULL,
   `reps` INT NOT NULL,
   `rir` INT NOT NULL,
-  PRIMARY KEY (`users_id`, `exercises_id`, `date`, `set`),
+  PRIMARY KEY (`users_id`, `exercises_id`),
   INDEX `fk_users_has_exercises_exercises1_idx` (`exercises_id` ASC) VISIBLE,
   INDEX `fk_users_has_exercises_users1_idx` (`users_id` ASC) VISIBLE,
   CONSTRAINT `fk_users_has_exercises_users1`
@@ -147,7 +149,7 @@ ENGINE = InnoDB;
 DROP TABLE IF EXISTS `workout`.`muscles` ;
 
 CREATE TABLE IF NOT EXISTS `workout`.`muscles` (
-  `muscles_id` INT NOT NULL AUTO_INCREMENT,
+  `muscles_id` INT NOT NULL,
   `name` VARCHAR(25) NOT NULL,
   PRIMARY KEY (`muscles_id`),
   UNIQUE INDEX `muscles_id_UNIQUE` (`muscles_id` ASC) VISIBLE,
